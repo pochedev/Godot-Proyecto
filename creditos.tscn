@@ -1,0 +1,82 @@
+[gd_scene load_steps=7 format=3 uid="uid://imeucuo3qiwr"]
+
+[ext_resource type="Script" uid="uid://bw4cdrbx8l6wa" path="res://creditos.gd" id="1_ilafw"]
+[ext_resource type="Texture2D" uid="uid://b7lawiril5vq5" path="res://fondoMadera.jpg" id="2_7flbs"]
+[ext_resource type="AudioStream" uid="uid://cw8o5jipm5kne" path="res://MusicaMenuPrincipal.mp3" id="3_alf7g"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_7flbs"]
+bg_color = Color(0.5068375, 0.3630451, 0.23263362, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_alf7g"]
+bg_color = Color(0.3089481, 0.1406391, 0.052840568, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_3rtis"]
+bg_color = Color(0.8380215, 0.4793561, 0.2554348, 1)
+
+[node name="Creditos" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_ilafw")
+
+[node name="TextureRect" type="TextureRect" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -409.0
+offset_top = -165.0
+offset_right = 359.0
+offset_bottom = 387.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("2_7flbs")
+stretch_mode = 6
+
+[node name="VBoxContainer" type="VBoxContainer" parent="."]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -46.5
+offset_top = -42.5
+offset_right = 46.5
+offset_bottom = 42.5
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="titulo" type="Label" parent="VBoxContainer"]
+layout_mode = 2
+size_flags_horizontal = 4
+theme_override_font_sizes/font_size = 50
+text = "Creditos"
+
+[node name="nombres" type="Label" parent="VBoxContainer"]
+layout_mode = 2
+size_flags_horizontal = 4
+theme_override_font_sizes/font_size = 40
+text = "Cesar Reyes
+  Jose Silva"
+
+[node name="volver" type="Button" parent="VBoxContainer"]
+custom_minimum_size = Vector2(300, 70)
+layout_mode = 2
+size_flags_horizontal = 4
+theme_override_font_sizes/font_size = 40
+theme_override_styles/normal = SubResource("StyleBoxFlat_7flbs")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_alf7g")
+theme_override_styles/hover = SubResource("StyleBoxFlat_3rtis")
+text = "Volver"
+
+[node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("3_alf7g")
+volume_db = -10.0
+autoplay = true
+parameters/looping = true
+
+[connection signal="pressed" from="VBoxContainer/volver" to="." method="_on_volver_pressed"]

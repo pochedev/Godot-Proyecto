@@ -1,0 +1,59 @@
+[gd_scene load_steps=3 format=3 uid="uid://cog5xffntrqx"]
+
+[ext_resource type="Script" uid="uid://dam0jo3wuf438" path="res://victory_screem.gd" id="1_188xs"]
+[ext_resource type="Texture2D" uid="uid://b7lawiril5vq5" path="res://fondoMadera.jpg" id="1_y3e0g"]
+
+[node name="VictoryScreem" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_188xs")
+
+[node name="TextureRect" type="TextureRect" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -359.0
+offset_top = -127.0
+offset_right = 409.0
+offset_bottom = 425.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("1_y3e0g")
+
+[node name="VBoxContainer" type="VBoxContainer" parent="."]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -242.5
+offset_top = -157.5
+offset_right = 242.5
+offset_bottom = 157.5
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Victoria" type="Label" parent="VBoxContainer"]
+layout_mode = 2
+size_flags_horizontal = 4
+theme_override_font_sizes/font_size = 50
+text = "🎉 ¡VICTORIA! 🎉"
+
+[node name="Ganador" type="Label" parent="VBoxContainer"]
+layout_mode = 2
+size_flags_horizontal = 4
+theme_override_font_sizes/font_size = 40
+
+[node name="VolverMenu" type="Button" parent="VBoxContainer"]
+custom_minimum_size = Vector2(400, 90)
+layout_mode = 2
+theme_override_font_sizes/font_size = 36
+text = "Volver al menu"
+
+[connection signal="pressed" from="VBoxContainer/VolverMenu" to="." method="_on_volver_menu_pressed"]
